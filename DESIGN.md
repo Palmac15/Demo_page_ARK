@@ -38,14 +38,14 @@ visual direction — read and preserve them on every subsequent build; do not
 re-derive a new direction. The first UI pass must fill these fields in as
 part of that build, not leave them as an empty template.
 
-- Product mode: `operate` | `read` | `persuade` | `experience`
-- Audience and cadence:
-- Visual world (name + the feeling it creates):
-- Palette family + neutral undertone:
-- Type treatment:
-- Composition:
-- Shape language:
-- Anti-references (defaults this app must not drift toward):
+- Product mode: `persuade`
+- Audience and cadence: Clientes industriales que exploran servicios y solicitan cotizaciones.
+- Visual world (name + the feeling it creates): Ingeniería contemporánea; confianza, precisión y capacidad técnica.
+- Palette family + neutral undertone: Azul marino y petróleo con acentos verde grisáceo y blancos fríos.
+- Type treatment: Montserrat para titulares, Poppins para texto.
+- Composition: Hero cinematográfico, cuadrículas de servicios y secciones industriales contrastadas.
+- Shape language: Geometría recta, líneas finas y bloques estructurados.
+- Anti-references (defaults this app must not drift toward): SaaS genérico gris, colores neón y afirmaciones corporativas inventadas.
 
 ## Agent-Native is structural, not visual
 
