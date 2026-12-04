@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import "../site.css";
-import { IconArrowDown, IconArrowLeft, IconArrowRight, IconArrowUpRight, IconBolt, IconBrandMessenger, IconBrandWhatsapp, IconBuildingFactory2, IconCheck, IconChevronRight, IconLeaf, IconMail, IconMapPin, IconMenu2, IconMessageCircle, IconPhone, IconSend, IconSettings, IconShieldCheck, IconSun, IconMoon, IconTool, IconTools, IconX } from "@tabler/icons-react";
+import { IconArrowDown, IconArrowLeft, IconArrowRight, IconArrowUpRight, IconBolt, IconBrandMessenger, IconBrandWhatsapp, IconBuildingFactory2, IconCheck, IconChevronRight, IconLeaf, IconMail, IconMapPin, IconMenu2, IconMessageCircle, IconPhone, IconSend, IconSettings, IconShieldCheck, IconTool, IconTools, IconX } from "@tabler/icons-react";
 
 const logo = "https://cdn.builder.io/api/v1/image/assets%2Fd6ea5a5db3ac410885c0a1da4b3dbef0%2Fca2a64027a5a4ad6b598519e7e234955?format=webp&width=800&height=1200";
 const factory = "https://cdn.builder.io/api/v1/image/assets%2Fd6ea5a5db3ac410885c0a1da4b3dbef0%2F55b5d9f388cd41bea8df03a30b9ec086?format=webp&width=800&height=1200";
@@ -22,16 +22,6 @@ export function meta() { return [{ title: "Corporativo ARK Evoluciona | Mantenim
 
 export default function HomeRoute() {
   const [menu, setMenu] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("ark-theme");
-    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
-  }, []);
-  const toggleTheme = () => setTheme((current) => {
-    const next = current === "light" ? "dark" : "light";
-    window.localStorage.setItem("ark-theme", next);
-    return next;
-  });
   const [socialOpen, setSocialOpen] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -39,9 +29,9 @@ export default function HomeRoute() {
   const [service, setService] = useState("");
   const sendChat = (event: FormEvent) => { event.preventDefault(); if (message.trim()) { setMessages([...messages, message.trim()]); setMessage(""); } };
   const sendEmail = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); const data = new FormData(event.currentTarget); const body = `Nombre: ${data.get("nombre")}\nEmpresa: ${data.get("empresa")}\nTeléfono: ${data.get("telefono")}\nCorreo: ${data.get("correo")}\nServicio: ${data.get("servicio")}\n\nMensaje: ${data.get("mensaje")}`; window.location.href = `mailto:corporativoarkevoluciona@gmail.com?subject=${encodeURIComponent("Solicitud de información - Corporativo ARK Evoluciona")}&body=${encodeURIComponent(body)}`; };
-  return <div className="site" data-theme={theme}>
+  return <div className="site">
     <div className="topbar"><div className="wrap topbar-inner"><span><IconMapPin size={14}/> Toluca, Estado de México</span><div><a href="tel:7291246871"><IconPhone size={14}/> 729 124 6871</a><a href="mailto:corporativoarkevoluciona@gmail.com"><IconMail size={14}/> corporativoarkevoluciona@gmail.com</a></div></div></div>
-    <header className="header"><div className="wrap nav-inner"><a href="#inicio" className="brand" aria-label="Corporativo ARK Evoluciona - Inicio"><img src={logo} alt=""/><span><strong>ARK</strong><small>CORPORATIVO EVOLUCIONA</small></span></a><nav className={menu ? "nav open" : "nav"} aria-label="Navegación principal"><a className="active" href="#inicio" onClick={() => setMenu(false)}>Inicio</a><a href="#servicios" onClick={() => setMenu(false)}>Servicios</a><a href="#nosotros" onClick={() => setMenu(false)}>Nosotros</a><a href="#proyectos" onClick={() => setMenu(false)}>Proyectos</a><a href="#contacto" onClick={() => setMenu(false)}>Contacto</a></nav><a className="nav-cta" href="#contacto">Solicita una cotización <IconArrowUpRight size={16}/></a><button className="theme-toggle" onClick={toggleTheme} aria-pressed={theme === "dark"} aria-label={theme === "light" ? "Activar modo oscuro" : "Activar modo claro"} title={theme === "light" ? "Modo oscuro" : "Modo claro"}>{theme === "light" ? <IconMoon size={18}/> : <IconSun size={18}/>}</button><button className="menu-toggle" aria-label="Abrir menú" onClick={() => setMenu(!menu)}>{menu ? <IconX/> : <IconMenu2/>}</button></div></header>
+    <header className="header"><div className="wrap nav-inner"><a href="#inicio" className="brand" aria-label="Corporativo ARK Evoluciona - Inicio"><img src={logo} alt=""/><span><strong>ARK</strong><small>CORPORATIVO EVOLUCIONA</small></span></a><nav className={menu ? "nav open" : "nav"} aria-label="Navegación principal"><a className="active" href="#inicio" onClick={() => setMenu(false)}>Inicio</a><a href="#servicios" onClick={() => setMenu(false)}>Servicios</a><a href="#nosotros" onClick={() => setMenu(false)}>Nosotros</a><a href="#proyectos" onClick={() => setMenu(false)}>Proyectos</a><a href="#contacto" onClick={() => setMenu(false)}>Contacto</a></nav><a className="nav-cta" href="#contacto">Solicita una cotización <IconArrowUpRight size={16}/></a><button className="menu-toggle" aria-label="Abrir menú" onClick={() => setMenu(!menu)}>{menu ? <IconX/> : <IconMenu2/>}</button></div></header>
     <main>
       <section className="hero" id="inicio"><video autoPlay muted loop playsInline poster={aerial}><source src={video} type="video/mp4"/></video><div className="hero-overlay"/><div className="hero-grid"/><div className="wrap hero-content"><div className="eyebrow light"><span/> SOLUCIONES QUE IMPULSAN TU OPERACIÓN</div><h1>Construimos soluciones,<br/><em>mantenemos resultados.</em></h1><p>Soluciones integrales de mantenimiento industrial, conservación de edificios, construcción y servicios especializados.</p><div className="hero-actions"><a className="button button-white" href="#servicios">Conoce nuestros servicios <IconArrowRight size={18}/></a><a className="button button-outline" href="#contacto">Hablemos de tu proyecto <IconArrowUpRight size={18}/></a></div><div className="hero-bottom"><span><span className="scroll-icon"><IconArrowDown size={15}/></span> DESLIZA PARA DESCUBRIR</span><span>COMPROMISO EN CADA PROYECTO <b>01 / 04</b></span></div></div></section>
       <section className="intro-band"><div className="wrap intro-band-inner"><div className="intro-label"><span className="mini-mark">A</span><span>EL ALIADO QUE TU<br/><b>OPERACIÓN NECESITA</b></span></div><p>Experiencia, capacidad técnica y atención profesional para mantener tus instalaciones en movimiento.</p><a href="#nosotros">Conoce más <IconArrowUpRight size={17}/></a></div></section>
