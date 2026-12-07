@@ -1,5 +1,23 @@
 # CORPORATIVO ARK EVOLUCIONA
-## Sitio web empresarial
+## Sitio web empresarial (demo estática)
+
+Esta rama es una aplicación **100% frontend**: se construye con Vite + React y
+se despliega en Vercel como archivos estáticos desde `dist/`. No hay base de
+datos, backend, rutas API privadas ni variables de entorno obligatorias.
+
+```bash
+pnpm install
+pnpm dev      # desarrollo local
+pnpm build    # typecheck + build de producción
+pnpm preview  # sirve el build localmente
+```
+
+Toda la información del sitio vive en `src/data/site.ts`. Las acciones se
+simulan en el navegador: el formulario de contacto y el chat se guardan en
+`localStorage`, y la interfaz muestra confirmaciones visuales. Las imágenes y
+el vídeo están auto-hospedados en `public/assets/` y las fuentes en el bundle.
+
+Ver [DEVELOPING.md](DEVELOPING.md) para la estructura y el despliegue.
 
 ### Descripción del proyecto
 
