@@ -47,7 +47,7 @@ export function Projects({ onSelectService }: ProjectsProps) {
             <div className="category-heading">
               {content.projects.heading} <span>{content.projects.count}</span>
             </div>
-            {serviceAreas.map((area, index) => (
+            {serviceAreas.map((area: string, index: number) => (
               <a
                 href="#contacto"
                 key={area}
