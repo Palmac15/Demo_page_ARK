@@ -10,7 +10,6 @@ import {
   IconClock,
   IconCylinder,
   IconFlame,
-  IconMail,
   IconShield,
   IconShieldCheck,
   IconSparkles,
@@ -272,12 +271,6 @@ export const socialLinks: SocialLink[] = [
     label: "Instagram",
     variant: "instagram",
     href: "https://instagram.com/corporativoarkevoluciona",
-  },
-  {
-    icon: IconMail,
-    label: "Correo electrónico",
-    variant: "email",
-    href: "mailto:corporativoarkevoluciona@gmail.com",
   },
 ];
 
