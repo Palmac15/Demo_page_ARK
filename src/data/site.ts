@@ -275,12 +275,6 @@ export const socialLinks: SocialLink[] = [
   },
   {
     icon: IconMail,
-    label: "Mensenger",
-    variant: "messenger",
-    href: null,
-  },
-  {
-    icon: IconMail,
     label: "Correo electrónico",
     variant: "email",
     href: "mailto:corporativoarkevoluciona@gmail.com",
